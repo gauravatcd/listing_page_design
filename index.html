@@ -1,0 +1,1647 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>College Finder - Mobile View</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="header-buttons">
+    <button class="header-btn filter-btn" id="filterBtn"><i class="fas fa-filter"></i> FILTER</button>
+    <button class="header-btn sort-btn" id="sortBtn">SORT BY <i class="fas fa-chevron-right"></i></button>
+</div>
+
+<div class="filter-overlay" id="filterOverlay"></div>
+
+<div class="sort-overlay" id="sortOverlay"></div>
+
+<div class="filter-panel" id="filterPanel">
+    <div class="filter-header">
+        <h2><i class="fas fa-filter"></i> Filters</h2>
+        <button class="close-filter" id="closeFilter"><i class="fas fa-times"></i></button>
+    </div>
+    
+    <div class="filter-body">
+        
+        <div class="filter-section">
+            <div class="filter-section-header">
+                <i class="fas fa-book"></i>
+                <span>Course</span>
+                <i class="fas fa-chevron-down toggle-icon"></i>
+            </div>
+            <div class="filter-section-content">
+                
+                <div class="filter-group">
+                    <label class="filter-label">Course Name</label>
+                    <input type="text" class="filter-input" placeholder="Search course name...">
+                </div>
+
+                <div class="filter-group">
+                    <label class="filter-label">Program Type</label>
+                    <label class="checkbox-label">
+                        <input type="checkbox" name="program-type" value="ug">
+                        <span>Undergraduate (UG)</span>
+                    </label>
+                    <label class="checkbox-label">
+                        <input type="checkbox" name="program-type" value="pg">
+                        <span>Postgraduate (PG)</span>
+                    </label>
+                    <label class="checkbox-label">
+                        <input type="checkbox" name="program-type" value="doctoral">
+                        <span>Doctoral/PhD</span>
+                    </label>
+                    <label class="checkbox-label">
+                        <input type="checkbox" name="program-type" value="diploma">
+                        <span>Diploma</span>
+                    </label>
+                </div>
+
+                <div class="filter-group">
+                    <label class="filter-label">Course Type</label>
+                    <label class="checkbox-label">
+                        <input type="checkbox" name="course-type" value="full-time">
+                        <span>Full Time</span>
+                    </label>
+                    <label class="checkbox-label">
+                        <input type="checkbox" name="course-type" value="part-time">
+                        <span>Part Time</span>
+                    </label>
+                    <label class="checkbox-label">
+                        <input type="checkbox" name="course-type" value="online">
+                        <span>Online/Distance</span>
+                    </label>
+                </div>
+
+                <div class="filter-group">
+                    <label class="filter-label">Duration (Years)</label>
+                    <label class="checkbox-label">
+                        <input type="checkbox" name="duration" value="1">
+                        <span>1 Year</span>
+                    </label>
+                    <label class="checkbox-label">
+                        <input type="checkbox" name="duration" value="2">
+                        <span>2 Years</span>
+                    </label>
+                    <label class="checkbox-label">
+                        <input type="checkbox" name="duration" value="3">
+                        <span>3 Years</span>
+                    </label>
+                    <label class="checkbox-label">
+                        <input type="checkbox" name="duration" value="4">
+                        <span>4 Years</span>
+                    </label>
+                    <label class="checkbox-label">
+                        <input type="checkbox" name="duration" value="5">
+                        <span>5+ Years</span>
+                    </label>
+                </div>
+
+                <div class="filter-group">
+                    <label class="filter-label">Fees Range (Annual)</label>
+                    <div class="range-inputs">
+                        <input type="number" class="filter-input-small" placeholder="Min (₹)">
+                        <span>to</span>
+                        <input type="number" class="filter-input-small" placeholder="Max (₹)">
+                    </div>
+                </div>
+
+                <div class="filter-group">
+                    <label class="filter-label">Stream</label>
+                    <label class="checkbox-label">
+                        <input type="checkbox" name="stream" value="engineering">
+                        <span>Engineering</span>
+                    </label>
+                    <label class="checkbox-label">
+                        <input type="checkbox" name="stream" value="management">
+                        <span>Management</span>
+                    </label>
+                    <label class="checkbox-label">
+                        <input type="checkbox" name="stream" value="medical">
+                        <span>Medical</span>
+                    </label>
+                    <label class="checkbox-label">
+                        <input type="checkbox" name="stream" value="design">
+                        <span>Design</span>
+                    </label>
+                    <label class="checkbox-label">
+                        <input type="checkbox" name="stream" value="law">
+                        <span>Law</span>
+                    </label>
+                    <label class="checkbox-label">
+                        <input type="checkbox" name="stream" value="commerce">
+                        <span>Commerce</span>
+                    </label>
+                    <label class="checkbox-label">
+                        <input type="checkbox" name="stream" value="arts">
+                        <span>Arts & Humanities</span>
+                    </label>
+                    <label class="checkbox-label">
+                        <input type="checkbox" name="stream" value="science">
+                        <span>Science</span>
+                    </label>
+                </div>
+
+                <div class="filter-group">
+                    <label class="filter-label">Sub Stream</label>
+                    <input type="text" class="filter-input" placeholder="Search sub stream...">
+                </div>
+                
+            </div>
+        </div>
+
+        <div class="filter-section">
+            <div class="filter-section-header">
+                <i class="fas fa-map-marker-alt"></i>
+                <span>Location</span>
+                <i class="fas fa-chevron-down toggle-icon"></i>
+            </div>
+            <div class="filter-section-content">
+                
+                <div class="filter-group">
+                    <label class="filter-label">State</label>
+                    <input type="text" class="filter-input" placeholder="Search state...">
+                    <div class="popular-tags">
+                        <span class="tag">Delhi</span>
+                        <span class="tag">Maharashtra</span>
+                        <span class="tag">Karnataka</span>
+                        <span class="tag">Tamil Nadu</span>
+                    </div>
+                </div>
+
+                <div class="filter-group">
+                    <label class="filter-label">City</label>
+                    <input type="text" class="filter-input" placeholder="Search city...">
+                    <div class="popular-tags">
+                        <span class="tag">Mumbai</span>
+                        <span class="tag">Bangalore</span>
+                        <span class="tag">Delhi</span>
+                        <span class="tag">Pune</span>
+                    </div>
+                </div>
+
+                <div class="filter-group">
+                    <label class="filter-label">Study Abroad</label>
+                    <label class="checkbox-label">
+                        <input type="checkbox" name="study-abroad" value="usa">
+                        <span>USA</span>
+                    </label>
+                    <label class="checkbox-label">
+                        <input type="checkbox" name="study-abroad" value="uk">
+                        <span>UK</span>
+                    </label>
+                    <label class="checkbox-label">
+                        <input type="checkbox" name="study-abroad" value="canada">
+                        <span>Canada</span>
+                    </label>
+                    <label class="checkbox-label">
+                        <input type="checkbox" name="study-abroad" value="australia">
+                        <span>Australia</span>
+                    </label>
+                    <label class="checkbox-label">
+                        <input type="checkbox" name="study-abroad" value="germany">
+                        <span>Germany</span>
+                    </label>
+                </div>
+                
+            </div>
+        </div>
+
+        <div class="filter-section">
+            <div class="filter-section-header">
+                <i class="fas fa-university"></i>
+                <span>College</span>
+                <i class="fas fa-chevron-down toggle-icon"></i>
+            </div>
+            <div class="filter-section-content">
+                
+                <div class="filter-group">
+                    <label class="filter-label">Type of College</label>
+                    <label class="checkbox-label">
+                        <input type="checkbox" name="college-type" value="government">
+                        <span>Government</span>
+                    </label>
+                    <label class="checkbox-label">
+                        <input type="checkbox" name="college-type" value="private">
+                        <span>Private</span>
+                    </label>
+                    <label class="checkbox-label">
+                        <input type="checkbox" name="college-type" value="deemed">
+                        <span>Deemed University</span>
+                    </label>
+                    <label class="checkbox-label">
+                        <input type="checkbox" name="college-type" value="autonomous">
+                        <span>Autonomous</span>
+                    </label>
+                </div>
+
+                <div class="filter-group">
+                    <label class="filter-label">Entrance Accepted</label>
+                    <label class="checkbox-label">
+                        <input type="checkbox" name="entrance" value="jee">
+                        <span>JEE Main/Advanced</span>
+                    </label>
+                    <label class="checkbox-label">
+                        <input type="checkbox" name="entrance" value="neet">
+                        <span>NEET</span>
+                    </label>
+                    <label class="checkbox-label">
+                        <input type="checkbox" name="entrance" value="cat">
+                        <span>CAT</span>
+                    </label>
+                    <label class="checkbox-label">
+                        <input type="checkbox" name="entrance" value="gate">
+                        <span>GATE</span>
+                    </label>
+                    <label class="checkbox-label">
+                        <input type="checkbox" name="entrance" value="clat">
+                        <span>CLAT</span>
+                    </label>
+                    <label class="checkbox-label">
+                        <input type="checkbox" name="entrance" value="nata">
+                        <span>NATA/JEE Architecture</span>
+                    </label>
+                </div>
+
+                <div class="filter-group">
+                    <label class="filter-label">Agency</label>
+                    <label class="checkbox-label">
+                        <input type="checkbox" name="agency" value="aicte">
+                        <span>AICTE</span>
+                    </label>
+                    <label class="checkbox-label">
+                        <input type="checkbox" name="agency" value="ugc">
+                        <span>UGC</span>
+                    </label>
+                    <label class="checkbox-label">
+                        <input type="checkbox" name="agency" value="mci">
+                        <span>NMC (Medical)</span>
+                    </label>
+                    <label class="checkbox-label">
+                        <input type="checkbox" name="agency" value="pci">
+                        <span>PCI (Pharmacy)</span>
+                    </label>
+                    <label class="checkbox-label">
+                        <input type="checkbox" name="agency" value="bci">
+                        <span>BCI (Law)</span>
+                    </label>
+                </div>
+
+                <div class="filter-group">
+                    <label class="filter-label">Affiliation</label>
+                    <input type="text" class="filter-input" placeholder="Search affiliation...">
+                </div>
+
+                <div class="filter-group">
+                    <label class="filter-label">Approval</label>
+                    <label class="checkbox-label">
+                        <input type="checkbox" name="approval" value="naac-a">
+                        <span>NAAC A++</span>
+                    </label>
+                    <label class="checkbox-label">
+                        <input type="checkbox" name="approval" value="naac-b">
+                        <span>NAAC A+</span>
+                    </label>
+                    <label class="checkbox-label">
+                        <input type="checkbox" name="approval" value="nirf">
+                        <span>NIRF Ranked</span>
+                    </label>
+                    <label class="checkbox-label">
+                        <input type="checkbox" name="approval" value="nba">
+                        <span>NBA Accredited</span>
+                    </label>
+                </div>
+
+                <div class="filter-group">
+                    <label class="filter-label">College Category</label>
+                    <label class="checkbox-label">
+                        <input type="checkbox" name="category" value="iit">
+                        <span>IIT</span>
+                    </label>
+                    <label class="checkbox-label">
+                        <input type="checkbox" name="category" value="nit">
+                        <span>NIT</span>
+                    </label>
+                    <label class="checkbox-label">
+                        <input type="checkbox" name="category" value="iiit">
+                        <span>IIIT</span>
+                    </label>
+                    <label class="checkbox-label">
+                        <input type="checkbox" name="category" value="iim">
+                        <span>IIM</span>
+                    </label>
+                    <label class="checkbox-label">
+                        <input type="checkbox" name="category" value="aiims">
+                        <span>AIIMS</span>
+                    </label>
+                </div>
+
+                <div class="filter-group">
+                    <label class="filter-label">Gender Accepted</label>
+                    <label class="checkbox-label">
+                        <input type="checkbox" name="gender" value="coed">
+                        <span>Co-ed</span>
+                    </label>
+                    <label class="checkbox-label">
+                        <input type="checkbox" name="gender" value="boys">
+                        <span>Boys Only</span>
+                    </label>
+                    <label class="checkbox-label">
+                        <input type="checkbox" name="gender" value="girls">
+                        <span>Girls Only</span>
+                    </label>
+                </div>
+                
+            </div>
+        </div>
+
+    </div>
+
+    <div class="filter-footer">
+        <button class="clear-all-btn" id="clearAllBtn">Clear All</button>
+        <button class="apply-filter-btn" id="applyFilterBtn">Apply Filters</button>
+    </div>
+</div>
+
+<div class="sort-panel" id="sortPanel">
+    <div class="sort-header">
+        <h2><i class="fas fa-sort"></i> Sort By</h2>
+        <button class="close-sort" id="closeSort"><i class="fas fa-times"></i></button>
+    </div>
+    
+    <div class="sort-body">
+        
+        <div class="sort-section">
+            <div class="sort-section-title">
+                <i class="fas fa-star"></i>
+                <span>Popularity & Rating</span>
+            </div>
+            <label class="radio-label">
+                <input type="radio" name="sort" value="popularity" data-order="desc">
+                <span class="radio-content">
+                    <span class="radio-text">Most Popular</span>
+                    <i class="fas fa-check"></i>
+                </span>
+            </label>
+            <label class="radio-label">
+                <input type="radio" name="sort" value="rating-high" data-order="desc">
+                <span class="radio-content">
+                    <span class="radio-text">Rating: High to Low</span>
+                    <i class="fas fa-check"></i>
+                </span>
+            </label>
+            <label class="radio-label">
+                <input type="radio" name="sort" value="rating-low" data-order="asc">
+                <span class="radio-content">
+                    <span class="radio-text">Rating: Low to High</span>
+                    <i class="fas fa-check"></i>
+                </span>
+            </label>
+        </div>
+
+        <div class="sort-section">
+            <div class="sort-section-title">
+                <i class="fas fa-trophy"></i>
+                <span>Rankings</span>
+            </div>
+            <label class="radio-label">
+                <input type="radio" name="sort" value="nirf-rank" data-order="asc">
+                <span class="radio-content">
+                    <span class="radio-text">NIRF Ranking</span>
+                    <i class="fas fa-check"></i>
+                </span>
+            </label>
+            <label class="radio-label">
+                <input type="radio" name="sort" value="overall-rank" data-order="asc">
+                <span class="radio-content">
+                    <span class="radio-text">Overall Ranking</span>
+                    <i class="fas fa-check"></i>
+                </span>
+            </label>
+        </div>
+
+        <div class="sort-section">
+            <div class="sort-section-title">
+                <i class="fas fa-briefcase"></i>
+                <span>Placements</span>
+            </div>
+            <label class="radio-label">
+                <input type="radio" name="sort" value="placement-rate-high" data-order="desc">
+                <span class="radio-content">
+                    <span class="radio-text">Placement Rate: High to Low</span>
+                    <i class="fas fa-check"></i>
+                </span>
+            </label>
+            <label class="radio-label">
+                <input type="radio" name="sort" value="avg-package-high" data-order="desc">
+                <span class="radio-content">
+                    <span class="radio-text">Avg Package: High to Low</span>
+                    <i class="fas fa-check"></i>
+                </span>
+            </label>
+            <label class="radio-label">
+                <input type="radio" name="sort" value="avg-package-low" data-order="asc">
+                <span class="radio-content">
+                    <span class="radio-text">Avg Package: Low to High</span>
+                    <i class="fas fa-check"></i>
+                </span>
+            </label>
+            <label class="radio-label">
+                <input type="radio" name="sort" value="highest-package" data-order="desc">
+                <span class="radio-content">
+                    <span class="radio-text">Highest Package</span>
+                    <i class="fas fa-check"></i>
+                </span>
+            </label>
+        </div>
+
+        <div class="sort-section">
+            <div class="sort-section-title">
+                <i class="fas fa-rupee-sign"></i>
+                <span>Fees</span>
+            </div>
+            <label class="radio-label">
+                <input type="radio" name="sort" value="fees-low" data-order="asc">
+                <span class="radio-content">
+                    <span class="radio-text">Fees: Low to High</span>
+                    <i class="fas fa-check"></i>
+                </span>
+            </label>
+            <label class="radio-label">
+                <input type="radio" name="sort" value="fees-high" data-order="desc">
+                <span class="radio-content">
+                    <span class="radio-text">Fees: High to Low</span>
+                    <i class="fas fa-check"></i>
+                </span>
+            </label>
+        </div>
+
+        <div class="sort-section">
+            <div class="sort-section-title">
+                <i class="fas fa-map-marker-alt"></i>
+                <span>Location</span>
+            </div>
+            <label class="radio-label">
+                <input type="radio" name="sort" value="nearest" data-order="asc">
+                <span class="radio-content">
+                    <span class="radio-text">Nearest to Me</span>
+                    <i class="fas fa-check"></i>
+                </span>
+            </label>
+            <label class="radio-label">
+                <input type="radio" name="sort" value="city-az" data-order="asc">
+                <span class="radio-content">
+                    <span class="radio-text">City: A to Z</span>
+                    <i class="fas fa-check"></i>
+                </span>
+            </label>
+            <label class="radio-label">
+                <input type="radio" name="sort" value="city-za" data-order="desc">
+                <span class="radio-content">
+                    <span class="radio-text">City: Z to A</span>
+                    <i class="fas fa-check"></i>
+                </span>
+            </label>
+        </div>
+
+        <div class="sort-section">
+            <div class="sort-section-title">
+                <i class="fas fa-university"></i>
+                <span>College Name</span>
+            </div>
+            <label class="radio-label">
+                <input type="radio" name="sort" value="name-az" data-order="asc">
+                <span class="radio-content">
+                    <span class="radio-text">Name: A to Z</span>
+                    <i class="fas fa-check"></i>
+                </span>
+            </label>
+            <label class="radio-label">
+                <input type="radio" name="sort" value="name-za" data-order="desc">
+                <span class="radio-content">
+                    <span class="radio-text">Name: Z to A</span>
+                    <i class="fas fa-check"></i>
+                </span>
+            </label>
+        </div>
+
+        <div class="sort-section">
+            <div class="sort-section-title">
+                <i class="fas fa-users"></i>
+                <span>Other</span>
+            </div>
+            <label class="radio-label">
+                <input type="radio" name="sort" value="most-reviewed" data-order="desc">
+                <span class="radio-content">
+                    <span class="radio-text">Most Reviewed</span>
+                    <i class="fas fa-check"></i>
+                </span>
+            </label>
+            <label class="radio-label">
+                <input type="radio" name="sort" value="newest" data-order="desc">
+                <span class="radio-content">
+                    <span class="radio-text">Newest Colleges</span>
+                    <i class="fas fa-check"></i>
+                </span>
+            </label>
+            <label class="radio-label">
+                <input type="radio" name="sort" value="established" data-order="desc">
+                <span class="radio-content">
+                    <span class="radio-text">Most Established</span>
+                    <i class="fas fa-check"></i>
+                </span>
+            </label>
+        </div>
+
+    </div>
+
+    <div class="sort-footer">
+        <button class="clear-sort-btn" id="clearSortBtn">Clear Selection</button>
+        <button class="apply-sort-btn" id="applySortBtn">Apply</button>
+    </div>
+</div>
+
+<div class="cards-container">
+
+    <div class="college-card">
+        <img src="" alt="" class="college-image"> 
+        <div class="card-header-compact">
+            <div class="college-logo-small"><i class="fas fa-university"></i></div>
+            <div class="card-header-info">
+                <div class="card-college-name">Delhi College of Engineering</div>
+                <div class="card-location">Hauz Khas, Delhi</div>
+            </div>
+        </div>
+        
+        <div class="swipe-text-indicator" data-card-pages="3">
+            <i class="fas fa-chevron-right"></i>
+            <span class="indicator-text"></span>
+        </div>
+
+        <div class="card-pages">
+            
+            <div class="card-page card-page-1">
+                <div class="card-section stats-section">
+                    <div class="rating-row">
+                        <div class="rating-badge">4.1/5 
+                            <span class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></span>
+                        </div>
+                    </div>
+                    <div class="ranking-text">Ranked **#21** by NIRF 2024</div>
+                    <div class="placement-text">Avg: ₹9 LPA | Highest: ₹25 LPA | Placement Rate: 92%</div>
+                </div>
+                
+                <div class="card-section courses-section">
+                    <div class="section-title"><i class="fas fa-book-open"></i> Top 3 Courses</div>
+                    <div class="course-list">
+                        <span class="course-tag">B.Tech. Computer </span>
+                        <span class="course-tag">M.B.A. Finance</span>
+                        <span class="course-tag">B.Des. Product Design</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card-page card-page-2">
+                <div class="detail-heading"><i class="fas fa-chart-line"></i> Course-wise Placement Data</div>
+                <div class="data-list">
+                    <div class="data-row">
+                        <span class="course-name-detail">B.Tech. Computer</span>
+                        <span class="value-data">₹12 LPA <span>(Avg.)</span></span>
+                    </div>
+                    <div class="data-row">
+                        <span class="course-name-detail">M.B.A. Finance</span>
+                        <span class="value-data">₹8.5 LPA <span>(Avg.)</span></span>
+                    </div>
+                    <div class="data-row">
+                        <span class="course-name-detail">B.Des. Product Design</span>
+                        <span class="value-data">₹7 LPA <span>(Avg.)</span></span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="card-page card-page-3">
+                <div class="detail-heading"><i class="fas fa-trophy"></i> Stream-wise Ranking</div>
+                <div class="data-list">
+                    <div class="data-row">
+                        <span class="course-name-detail">Management</span>
+                        <span class="ranking-number">#15 <span>(NIRF)</span></span>
+                    </div>
+                    <div class="data-row">
+                        <span class="course-name-detail">Engineering</span>
+                        <span class="ranking-number">#35 <span>(India Today)</span></span>
+                    </div>
+                    <div class="data-row">
+                        <span class="course-name-detail">Design</span>
+                        <span class="ranking-number">#9 <span>(The Week)</span></span>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+        <div class="card-pagination">
+            <div class="page-dot"></div>
+            <div class="page-dot"></div>
+            <div class="page-dot"></div>
+        </div>
+    </div>
+
+    <div class="college-card">
+        <img src="" alt="" class="college-image">
+        <div class="card-header-compact">
+            <div class="college-logo-small"><i class="fas fa-building"></i></div>
+            <div class="card-header-info">
+                <div class="card-college-name">BITS Pilani</div>
+                <div class="card-location">Pilani, Rajasthan</div>
+            </div>
+        </div>
+        
+        <div class="swipe-text-indicator" data-card-pages="3">
+            <i class="fas fa-chevron-right"></i>
+            <span class="indicator-text"></span>
+        </div>
+
+        <div class="card-pages">
+
+            <div class="card-page card-page-1">
+                <div class="card-section stats-section">
+                    <div class="rating-row">
+                        <div class="rating-badge">4.7/5 
+                            <span class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i></span>
+                        </div>
+                    </div>
+                    <div class="ranking-text">Ranked **#15** by NIRF 2024</div>
+                    <div class="placement-text">Avg: ₹14 LPA | Highest: ₹40 LPA | Placement Rate: 95%</div>
+                </div>
+
+                <div class="card-section courses-section">
+                    <div class="section-title"><i class="fas fa-book-open"></i> Top 3 Courses</div>
+                    <div class="course-list">
+                        <span class="course-tag">B.E. Chemical</span>
+                        <span class="course-tag">M.Sc. Physics</span>
+                        <span class="course-tag">B.Pharm.</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card-page card-page-2">
+                <div class="detail-heading"><i class="fas fa-chart-line"></i> Course-wise Placement Data</div>
+                <div class="data-list">
+                    <div class="data-row">
+                        <span class="course-name-detail">B.E. Chemical</span>
+                        <span class="value-data">₹15 LPA <span>(Avg.)</span></span>
+                    </div>
+                    <div class="data-row">
+                        <span class="course-name-detail">M.Sc. Physics</span>
+                        <span class="value-data">₹11 LPA <span>(Avg.)</span></span>
+                    </div>
+                    <div class="data-row">
+                        <span class="course-name-detail">B.Pharm.</span>
+                        <span class="value-data">₹9 LPA <span>(Avg.)</span></span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="card-page card-page-3">
+                <div class="detail-heading"><i class="fas fa-trophy"></i> Course-wise Ranking</div>
+                <div class="data-list">
+                    <div class="data-row">
+                        <span class="course-name-detail">Management</span>
+                        <span class="ranking-number">#10 <span>(THE)</span></span>
+                    </div>
+                    <div class="data-row">
+                        <span class="course-name-detail">Engineering</span>
+                        <span class="ranking-number">#5 <span>(NIRF)</span></span>
+                    </div>
+                    <div class="data-row">
+                        <span class="course-name-detail">Pharma</span>
+                        <span class="ranking-number">#12 <span>(India Today)</span></span>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+        <div class="card-pagination">
+            <div class="page-dot"></div>
+            <div class="page-dot"></div>
+            <div class="page-dot"></div>
+        </div>
+    </div>
+
+    <div class="college-card">
+        <img src="" alt="" class="college-image">
+        <div class="card-header-compact">
+            <div class="college-logo-small"><i class="fas fa-school"></i></div>
+            <div class="card-header-info">
+                <div class="card-college-name">National Institute of Technology</div>
+                <div class="card-location">South Delhi, Delhi</div>
+            </div>
+        </div>
+        
+        <div class="swipe-text-indicator" data-card-pages="3">
+            <i class="fas fa-chevron-right"></i>
+            <span class="indicator-text"></span>
+        </div>
+
+        <div class="card-pages">
+
+            <div class="card-page card-page-1">
+                <div class="card-section stats-section">
+                    <div class="rating-row">
+                        <div class="rating-badge">4.6/5 
+                            <span class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i></span>
+                        </div>
+                    </div>
+                    <div class="ranking-text">Ranked **#8** by NIRF 2024</div>
+                    <div class="placement-text">Avg: ₹12 LPA | Highest: ₹35 LPA | Placement Rate: 90%</div>
+                </div>
+
+                <div class="card-section courses-section">
+                    <div class="section-title"><i class="fas fa-book-open"></i> Top 3 Courses</div>
+                    <div class="course-list">
+                        <span class="course-tag">B.Tech. Electrical</span>
+                        <span class="course-tag">M.Tech. AI & ML</span>
+                        <span class="course-tag">Ph.D. Civil Eng.</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card-page card-page-2">
+                <div class="detail-heading"><i class="fas fa-chart-line"></i> Course-wise Placement Data</div>
+                <div class="data-list">
+                    <div class="data-row">
+                        <span class="course-name-detail">B.Tech. Electrical</span>
+                        <span class="value-data">₹13 LPA <span>(Avg.)</span></span>
+                    </div>
+                    <div class="data-row">
+                        <span class="course-name-detail">M.Tech. AI & ML</span>
+                        <span class="value-data">₹16 LPA <span>(Avg.)</span></span>
+                    </div>
+                    <div class="data-row">
+                        <span class="course-name-detail">Ph.D. Civil Eng.</span>
+                        <span class="value-data">₹11 LPA <span>(Avg.)</span></span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="card-page card-page-3">
+                <div class="detail-heading"><i class="fas fa-trophy"></i> Stream-wise Ranking</div>
+                <div class="data-list">
+                    <div class="data-row">
+                        <span class="course-name-detail">Management</span>
+                        <span class="ranking-number">#3 <span>(THE)</span></span>
+                    </div>
+                    <div class="data-row">
+                        <span class="course-name-detail">Engineering</span>
+                        <span class="ranking-number">#1 <span>(NIRF)</span></span>
+                    </div>
+                    <div class="data-row">
+                        <span class="course-name-detail">Medical</span>
+                        <span class="ranking-number">#8 <span>(QS)</span></span>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+        <div class="card-pagination">
+            <div class="page-dot"></div>
+            <div class="page-dot"></div>
+            <div class="page-dot"></div>
+        </div>
+    </div>
+
+    <div class="college-card">
+        <img src="" alt="" class="college-image">
+        <div class="card-header-compact">
+            <div class="college-logo-small"><i class="fas fa-flask"></i></div>
+            <div class="card-header-info">
+                <div class="card-college-name">Indian Institute of Technology (IIT) Bombay</div>
+                <div class="card-location">Powai, Mumbai</div>
+            </div>
+        </div>
+        
+        <div class="swipe-text-indicator" data-card-pages="3">
+            <i class="fas fa-chevron-right"></i>
+            <span class="indicator-text"></span>
+        </div>
+
+        <div class="card-pages">
+
+            <div class="card-page card-page-1">
+                <div class="card-section stats-section">
+                    <div class="rating-row">
+                        <div class="rating-badge">4.8/5 
+                            <span class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></span>
+                        </div>
+                    </div>
+                    <div class="ranking-text">Ranked **#3** by NIRF 2024</div>
+                    <div class="placement-text">Avg: ₹18 LPA | Highest: ₹60 LPA | Placement Rate: 98%</div>
+                </div>
+
+                <div class="card-section courses-section">
+                    <div class="section-title"><i class="fas fa-book-open"></i> Top 3 Courses</div>
+                    <div class="course-list">
+                        <span class="course-tag">B.Tech. Aerospace</span>
+                        <span class="course-tag">M.Tech. Data Science</span>
+                        <span class="course-tag">Ph.D. Chemistry</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card-page card-page-2">
+                <div class="detail-heading"><i class="fas fa-chart-line"></i> Course-wise Placement Data</div>
+                <div class="data-list">
+                    <div class="data-row">
+                        <span class="course-name-detail">B.Tech. Aerospace</span>
+                        <span class="value-data">₹20 LPA <span>(Avg.)</span></span>
+                    </div>
+                    <div class="data-row">
+                        <span class="course-name-detail">M.Tech. Data Science</span>
+                        <span class="value-data">₹22 LPA <span>(Avg.)</span></span>
+                    </div>
+                    <div class="data-row">
+                        <span class="course-name-detail">Ph.D. Chemistry</span>
+                        <span class="value-data">₹16 LPA <span>(Avg.)</span></span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="card-page card-page-3">
+                <div class="detail-heading"><i class="fas fa-trophy"></i> Stream-wise Ranking</div>
+                <div class="data-list">
+                    <div class="data-row">
+                        <span class="course-name-detail">Engineering</span>
+                        <span class="ranking-number">#3 <span>(NIRF)</span></span>
+                    </div>
+                    <div class="data-row">
+                        <span class="course-name-detail">Science</span>
+                        <span class="ranking-number">#8 <span>(QS)</span></span>
+                    </div>
+                    <div class="data-row">
+                        <span class="course-name-detail">Overall</span>
+                        <span class="ranking-number">#5 <span>(THE)</span></span>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+        <div class="card-pagination">
+            <div class="page-dot"></div>
+            <div class="page-dot"></div>
+            <div class="page-dot"></div>
+        </div>
+    </div>
+
+    <div class="college-card">
+        <img src="" alt="" class="college-image">
+        <div class="card-header-compact">
+            <div class="college-logo-small"><i class="fas fa-stethoscope"></i></div>
+            <div class="card-header-info">
+                <div class="card-college-name">All India Institute of Medical Sciences (AIIMS)</div>
+                <div class="card-location">Ansari Nagar, Delhi</div>
+            </div>
+        </div>
+        
+        <div class="swipe-text-indicator" data-card-pages="3">
+            <i class="fas fa-chevron-right"></i>
+            <span class="indicator-text"></span>
+        </div>
+
+        <div class="card-pages">
+
+            <div class="card-page card-page-1">
+                <div class="card-section stats-section">
+                    <div class="rating-row">
+                        <div class="rating-badge">4.9/5 
+                            <span class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></span>
+                        </div>
+                    </div>
+                    <div class="ranking-text">Ranked **#1** by NIRF 2024</div>
+                    <div class="placement-text">Avg: ₹15 LPA | Highest: ₹30 LPA | Placement Rate: 100%</div>
+                </div>
+
+                <div class="card-section courses-section">
+                    <div class="section-title"><i class="fas fa-book-open"></i> Top 3 Courses</div>
+                    <div class="course-list">
+                        <span class="course-tag">M.B.B.S.</span>
+                        <span class="course-tag">M.D. Pediatrics</span>
+                        <span class="course-tag">B.Sc. Nursing</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card-page card-page-2">
+                <div class="detail-heading"><i class="fas fa-chart-line"></i> Course-wise Placement Data</div>
+                <div class="data-list">
+                    <div class="data-row">
+                        <span class="course-name-detail">M.B.B.S.</span>
+                        <span class="value-data">₹18 LPA <span>(Avg.)</span></span>
+                    </div>
+                    <div class="data-row">
+                        <span class="course-name-detail">M.D. Pediatrics</span>
+                        <span class="value-data">₹25 LPA <span>(Avg.)</span></span>
+                    </div>
+                    <div class="data-row">
+                        <span class="course-name-detail">B.Sc. Nursing</span>
+                        <span class="value-data">₹8 LPA <span>(Avg.)</span></span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="card-page card-page-3">
+                <div class="detail-heading"><i class="fas fa-trophy"></i> Stream-wise Ranking</div>
+                <div class="data-list">
+                    <div class="data-row">
+                        <span class="course-name-detail">Medical</span>
+                        <span class="ranking-number">#1 <span>(NIRF)</span></span>
+                    </div>
+                    <div class="data-row">
+                        <span class="course-name-detail">Research</span>
+                        <span class="ranking-number">#2 <span>(QS)</span></span>
+                    </div>
+                    <div class="data-row">
+                        <span class="course-name-detail">Overall</span>
+                        <span class="ranking-number">#10 <span>(India Today)</span></span>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+        <div class="card-pagination">
+            <div class="page-dot"></div>
+            <div class="page-dot"></div>
+            <div class="page-dot"></div>
+        </div>
+    </div>
+
+    <div class="college-card">
+        <img src="" alt="" class="college-image">
+        <div class="card-header-compact">
+            <div class="college-logo-small"><i class="fas fa-chart-bar"></i></div>
+            <div class="card-header-info">
+                <div class="card-college-name">Indian Institute of Management (IIM) Bangalore</div>
+                <div class="card-location">Bannerghatta Rd, Bangalore</div>
+            </div>
+        </div>
+        
+        <div class="swipe-text-indicator" data-card-pages="3">
+            <i class="fas fa-chevron-right"></i>
+            <span class="indicator-text"></span>
+        </div>
+
+        <div class="card-pages">
+
+            <div class="card-page card-page-1">
+                <div class="card-section stats-section">
+                    <div class="rating-row">
+                        <div class="rating-badge">4.7/5 
+                            <span class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i></span>
+                        </div>
+                    </div>
+                    <div class="ranking-text">Ranked **#2** by NIRF 2024 (Management)</div>
+                    <div class="placement-text">Avg: ₹25 LPA | Highest: ₹55 LPA | Placement Rate: 100%</div>
+                </div>
+
+                <div class="card-section courses-section">
+                    <div class="section-title"><i class="fas fa-book-open"></i> Top 3 Courses</div>
+                    <div class="course-list">
+                        <span class="course-tag">PGP (MBA)</span>
+                        <span class="course-tag">PGPEM</span>
+                        <span class="course-tag">Ph.D. Management</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card-page card-page-2">
+                <div class="detail-heading"><i class="fas fa-chart-line"></i> Course-wise Placement Data</div>
+                <div class="data-list">
+                    <div class="data-row">
+                        <span class="course-name-detail">PGP (MBA)</span>
+                        <span class="value-data">₹28 LPA <span>(Avg.)</span></span>
+                    </div>
+                    <div class="data-row">
+                        <span class="course-name-detail">PGPEM</span>
+                        <span class="value-data">₹24 LPA <span>(Avg.)</span></span>
+                    </div>
+                    <div class="data-row">
+                        <span class="course-name-detail">Ph.D. Management</span>
+                        <span class="value-data">₹30 LPA <span>(Avg.)</span></span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="card-page card-page-3">
+                <div class="detail-heading"><i class="fas fa-trophy"></i> Stream-wise Ranking</div>
+                <div class="data-list">
+                    <div class="data-row">
+                        <span class="course-name-detail">Management</span>
+                        <span class="ranking-number">#2 <span>(NIRF)</span></span>
+                    </div>
+                    <div class="data-row">
+                        <span class="course-name-detail">Executive MBA</span>
+                        <span class="ranking-number">#7 <span>(FT)</span></span>
+                    </div>
+                    <div class="data-row">
+                        <span class="course-name-detail">Overall</span>
+                        <span class="ranking-number">#1 <span>(Business World)</span></span>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+        <div class="card-pagination">
+            <div class="page-dot"></div>
+            <div class="page-dot"></div>
+            <div class="page-dot"></div>
+        </div>
+    </div>
+
+    <div class="college-card">
+        <img src="" alt="" class="college-image">
+        <div class="card-header-compact">
+            <div class="college-logo-small"><i class="fas fa-graduation-cap"></i></div>
+            <div class="card-header-info">
+                <div class="card-college-name">Vellore Institute of Technology (VIT)</div>
+                <div class="card-location">Vellore, Tamil Nadu</div>
+            </div>
+        </div>
+        
+        <div class="swipe-text-indicator" data-card-pages="3">
+            <i class="fas fa-chevron-right"></i>
+            <span class="indicator-text"></span>
+        </div>
+
+        <div class="card-pages">
+
+            <div class="card-page card-page-1">
+                <div class="card-section stats-section">
+                    <div class="rating-row">
+                        <div class="rating-badge">4.0/5 
+                            <span class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></span>
+                        </div>
+                    </div>
+                    <div class="ranking-text">Ranked **#11** by NIRF 2024</div>
+                    <div class="placement-text">Avg: ₹7.5 LPA | Highest: ₹45 LPA | Placement Rate: 90%</div>
+                </div>
+
+                <div class="card-section courses-section">
+                    <div class="section-title"><i class="fas fa-book-open"></i> Top 3 Courses</div>
+                    <div class="course-list">
+                        <span class="course-tag">B.Tech. CSE</span>
+                        <span class="course-tag">M.Tech. VLSI Design</span>
+                        <span class="course-tag">B.Sc. Multimedia</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card-page card-page-2">
+                <div class="detail-heading"><i class="fas fa-chart-line"></i> Course-wise Placement Data</div>
+                <div class="data-list">
+                    <div class="data-row">
+                        <span class="course-name-detail">B.Tech. CSE</span>
+                        <span class="value-data">₹8.5 LPA <span>(Avg.)</span></span>
+                    </div>
+                    <div class="data-row">
+                        <span class="course-name-detail">M.Tech. VLSI Design</span>
+                        <span class="value-data">₹9 LPA <span>(Avg.)</span></span>
+                    </div>
+                    <div class="data-row">
+                        <span class="course-name-detail">B.Sc. Multimedia</span>
+                        <span class="value-data">₹5 LPA <span>(Avg.)</span></span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="card-page card-page-3">
+                <div class="detail-heading"><i class="fas fa-trophy"></i> Stream-wise Ranking</div>
+                <div class="data-list">
+                    <div class="data-row">
+                        <span class="course-name-detail">Engineering</span>
+                        <span class="ranking-number">#11 <span>(NIRF)</span></span>
+                    </div>
+                    <div class="data-row">
+                        <span class="course-name-detail">Private Colleges</span>
+                        <span class="ranking-number">#1 <span>(India Today)</span></span>
+                    </div>
+                    <div class="data-row">
+                        <span class="course-name-detail">Research</span>
+                        <span class="ranking-number">#30 <span>(QS)</span></span>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+        <div class="card-pagination">
+            <div class="page-dot"></div>
+            <div class="page-dot"></div>
+            <div class="page-dot"></div>
+        </div>
+    </div>
+
+    <div class="college-card">
+        <img src="" alt="" class="college-image">
+        <div class="card-header-compact">
+            <div class="college-logo-small"><i class="fas fa-gavel"></i></div>
+            <div class="card-header-info">
+                <div class="card-college-name">Symbiosis Law School (SLS)</div>
+                <div class="card-location">Pune, Maharashtra</div>
+            </div>
+        </div>
+        
+        <div class="swipe-text-indicator" data-card-pages="3">
+            <i class="fas fa-chevron-right"></i>
+            <span class="indicator-text"></span>
+        </div>
+
+        <div class="card-pages">
+
+            <div class="card-page card-page-1">
+                <div class="card-section stats-section">
+                    <div class="rating-row">
+                        <div class="rating-badge">4.3/5 
+                            <span class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></span>
+                        </div>
+                    </div>
+                    <div class="ranking-text">Ranked **#5** by The Week 2024 (Law)</div>
+                    <div class="placement-text">Avg: ₹6 LPA | Highest: ₹18 LPA | Placement Rate: 85%</div>
+                </div>
+
+                <div class="card-section courses-section">
+                    <div class="section-title"><i class="fas fa-book-open"></i> Top 3 Courses</div>
+                    <div class="course-list">
+                        <span class="course-tag">B.B.A. LL.B.</span>
+                        <span class="course-tag">LL.M. Corporate Law</span>
+                        <span class="course-tag">Ph.D. Law</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card-page card-page-2">
+                <div class="detail-heading"><i class="fas fa-chart-line"></i> Course-wise Placement Data</div>
+                <div class="data-list">
+                    <div class="data-row">
+                        <span class="course-name-detail">B.B.A. LL.B.</span>
+                        <span class="value-data">₹7.5 LPA <span>(Avg.)</span></span>
+                    </div>
+                    <div class="data-row">
+                        <span class="course-name-detail">LL.M. Corporate Law</span>
+                        <span class="value-data">₹8 LPA <span>(Avg.)</span></span>
+                    </div>
+                    <div class="data-row">
+                        <span class="course-name-detail">Ph.D. Law</span>
+                        <span class="value-data">₹9 LPA <span>(Avg.)</span></span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="card-page card-page-3">
+                <div class="detail-heading"><i class="fas fa-trophy"></i> Stream-wise Ranking</div>
+                <div class="data-list">
+                    <div class="data-row">
+                        <span class="course-name-detail">Law</span>
+                        <span class="ranking-number">#3 <span>(India Today)</span></span>
+                    </div>
+                    <div class="data-row">
+                        <span class="course-name-detail">Overall</span>
+                        <span class="ranking-number">#5 <span>(The Week)</span></span>
+                    </div>
+                    <div class="data-row">
+                        <span class="course-name-detail">Pune City</span>
+                        <span class="ranking-number">#1 <span>(Local Survey)</span></span>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+        <div class="card-pagination">
+            <div class="page-dot"></div>
+            <div class="page-dot"></div>
+            <div class="page-dot"></div>
+        </div>
+    </div>
+
+    <div class="college-card">
+        <img src="" alt="" class="college-image">
+        <div class="card-header-compact">
+            <div class="college-logo-small"><i class="fas fa-female"></i></div>
+            <div class="card-header-info">
+                <div class="card-college-name">Lady Shri Ram College for Women (LSR)</div>
+                <div class="card-location">Lajpat Nagar, Delhi</div>
+            </div>
+        </div>
+        
+        <div class="swipe-text-indicator" data-card-pages="3">
+            <i class="fas fa-chevron-right"></i>
+            <span class="indicator-text"></span>
+        </div>
+
+        <div class="card-pages">
+
+            <div class="card-page card-page-1">
+                <div class="card-section stats-section">
+                    <div class="rating-row">
+                        <div class="rating-badge">4.5/5 
+                            <span class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i></span>
+                        </div>
+                    </div>
+                    <div class="ranking-text">Ranked **#2** by NIRF 2024 (Arts)</div>
+                    <div class="placement-text">Avg: ₹6.5 LPA | Highest: ₹15 LPA | Placement Rate: 93%</div>
+                </div>
+
+                <div class="card-section courses-section">
+                    <div class="section-title"><i class="fas fa-book-open"></i> Top 3 Courses</div>
+                    <div class="course-list">
+                        <span class="course-tag">B.A. Hons. Economics</span>
+                        <span class="course-tag">B.A. Hons. Psychology</span>
+                        <span class="course-tag">B.Com. Hons.</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card-page card-page-2">
+                <div class="detail-heading"><i class="fas fa-chart-line"></i> Course-wise Placement Data</div>
+                <div class="data-list">
+                    <div class="data-row">
+                        <span class="course-name-detail">B.A. Hons. Economics</span>
+                        <span class="value-data">₹7.5 LPA <span>(Avg.)</span></span>
+                    </div>
+                    <div class="data-row">
+                        <span class="course-name-detail">B.Com. Hons.</span>
+                        <span class="value-data">₹6.8 LPA <span>(Avg.)</span></span>
+                    </div>
+                    <div class="data-row">
+                        <span class="course-name-detail">B.A. Hons. Psychology</span>
+                        <span class="value-data">₹6 LPA <span>(Avg.)</span></span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="card-page card-page-3">
+                <div class="detail-heading"><i class="fas fa-trophy"></i> Stream-wise Ranking</div>
+                <div class="data-list">
+                    <div class="data-row">
+                        <span class="course-name-detail">Arts & Humanities</span>
+                        <span class="ranking-number">#2 <span>(NIRF)</span></span>
+                    </div>
+                    <div class="data-row">
+                        <span class="course-name-detail">Commerce</span>
+                        <span class="ranking-number">#1 <span>(India Today)</span></span>
+                    </div>
+                    <div class="data-row">
+                        <span class="course-name-detail">Delhi University</span>
+                        <span class="ranking-number">#1 <span>(The Week)</span></span>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+        <div class="card-pagination">
+            <div class="page-dot"></div>
+            <div class="page-dot"></div>
+            <div class="page-dot"></div>
+        </div>
+    </div>
+
+    <div class="college-card">
+        <img src="" alt="" class="college-image">
+        <div class="card-header-compact">
+            <div class="college-logo-small"><i class="fas fa-book-reader"></i></div>
+            <div class="card-header-info">
+                <div class="card-college-name">Christ University</div>
+                <div class="card-location">Hosur Road, Bangalore</div>
+            </div>
+        </div>
+        
+        <div class="swipe-text-indicator" data-card-pages="3">
+            <i class="fas fa-chevron-right"></i>
+            <span class="indicator-text"></span>
+        </div>
+
+        <div class="card-pages">
+
+            <div class="card-page card-page-1">
+                <div class="card-section stats-section">
+                    <div class="rating-row">
+                        <div class="rating-badge">4.2/5 
+                            <span class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></span>
+                        </div>
+                    </div>
+                    <div class="ranking-text">Ranked **#16** by India Today 2024</div>
+                    <div class="placement-text">Avg: ₹5 LPA | Highest: ₹14 LPA | Placement Rate: 80%</div>
+                </div>
+
+                <div class="card-section courses-section">
+                    <div class="section-title"><i class="fas fa-book-open"></i> Top 3 Courses</div>
+                    <div class="course-list">
+                        <span class="course-tag">B.B.A.</span>
+                        <span class="course-tag">B.Sc. Data Science</span>
+                        <span class="course-tag">M.A. Media Studies</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card-page card-page-2">
+                <div class="detail-heading"><i class="fas fa-chart-line"></i> Course-wise Placement Data</div>
+                <div class="data-list">
+                    <div class="data-row">
+                        <span class="course-name-detail">B.B.A.</span>
+                        <span class="value-data">₹5.5 LPA <span>(Avg.)</span></span>
+                    </div>
+                    <div class="data-row">
+                        <span class="course-name-detail">B.Sc. Data Science</span>
+                        <span class="value-data">₹7 LPA <span>(Avg.)</span></span>
+                    </div>
+                    <div class="data-row">
+                        <span class="course-name-detail">M.A. Media Studies</span>
+                        <span class="value-data">₹4.5 LPA <span>(Avg.)</span></span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="card-page card-page-3">
+                <div class="detail-heading"><i class="fas fa-trophy"></i> Stream-wise Ranking</div>
+                <div class="data-list">
+                    <div class="data-row">
+                        <span class="course-name-detail">Arts & Humanities</span>
+                        <span class="ranking-number">#5 <span>(India Today)</span></span>
+                    </div>
+                    <div class="data-row">
+                        <span class="course-name-detail">Science</span>
+                        <span class="ranking-number">#12 <span>(The Week)</span></span>
+                    </div>
+                    <div class="data-row">
+                        <span class="course-name-detail">Management</span>
+                        <span class="ranking-number">#18 <span>(NIRF)</span></span>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+        <div class="card-pagination">
+            <div class="page-dot"></div>
+            <div class="page-dot"></div>
+            <div class="page-dot"></div>
+        </div>
+    </div>
+
+    <div class="college-card">
+        <img src="" alt="" class="college-image">
+        <div class="card-header-compact">
+            <div class="college-logo-small"><i class="fas fa-microchip"></i></div>
+            <div class="card-header-info">
+                <div class="card-college-name">IIIT Hyderabad</div>
+                <div class="card-location">Gachibowli, Hyderabad</div>
+            </div>
+        </div>
+        
+        <div class="swipe-text-indicator" data-card-pages="3">
+            <i class="fas fa-chevron-right"></i>
+            <span class="indicator-text"></span>
+        </div>
+
+        <div class="card-pages">
+
+            <div class="card-page card-page-1">
+                <div class="card-section stats-section">
+                    <div class="rating-row">
+                        <div class="rating-badge">4.8/5 
+                            <span class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></span>
+                        </div>
+                    </div>
+                    <div class="ranking-text">Ranked **#1** for CSE (Outlook)</div>
+                    <div class="placement-text">Avg: ₹25 LPA | Highest: ₹80 LPA | Placement Rate: 99%</div>
+                </div>
+
+                <div class="card-section courses-section">
+                    <div class="section-title"><i class="fas fa-book-open"></i> Top 3 Courses</div>
+                    <div class="course-list">
+                        <span class="course-tag">B.Tech. CSE</span>
+                        <span class="course-tag">B.Tech. ECE</span>
+                        <span class="course-tag">M.S. Robotics</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card-page card-page-2">
+                <div class="detail-heading"><i class="fas fa-chart-line"></i> Course-wise Placement Data</div>
+                <div class="data-list">
+                    <div class="data-row">
+                        <span class="course-name-detail">B.Tech. CSE</span>
+                        <span class="value-data">₹28 LPA <span>(Avg.)</span></span>
+                    </div>
+                    <div class="data-row">
+                        <span class="course-name-detail">B.Tech. ECE</span>
+                        <span class="value-data">₹24 LPA <span>(Avg.)</span></span>
+                    </div>
+                    <div class="data-row">
+                        <span class="course-name-detail">M.S. Robotics</span>
+                        <span class="value-data">₹30 LPA <span>(Avg.)</span></span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="card-page card-page-3">
+                <div class="detail-heading"><i class="fas fa-trophy"></i> Stream-wise Ranking</div>
+                <div class="data-list">
+                    <div class="data-row">
+                        <span class="course-name-detail">Computer Science</span>
+                        <span class="ranking-number">#1 <span>(Outlook)</span></span>
+                    </div>
+                    <div class="data-row">
+                        <span class="course-name-detail">Engineering</span>
+                        <span class="ranking-number">#12 <span>(NIRF)</span></span>
+                    </div>
+                    <div class="data-row">
+                        <span class="course-name-detail">IT</span>
+                        <span class="ranking-number">#4 <span>(India Today)</span></span>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+        <div class="card-pagination">
+            <div class="page-dot"></div>
+            <div class="page-dot"></div>
+            <div class="page-dot"></div>
+        </div>
+    </div>
+
+    <div class="college-card">
+        <img src="" alt="" class="college-image">
+        <div class="card-header-compact">
+            <div class="college-logo-small"><i class="fas fa-book"></i></div>
+            <div class="card-header-info">
+                <div class="card-college-name">Loyola College</div>
+                <div class="card-location">Nungambakkam, Chennai</div>
+            </div>
+        </div>
+        
+        <div class="swipe-text-indicator" data-card-pages="3">
+            <i class="fas fa-chevron-right"></i>
+            <span class="indicator-text"></span>
+        </div>
+
+        <div class="card-pages">
+
+            <div class="card-page card-page-1">
+                <div class="card-section stats-section">
+                    <div class="rating-row">
+                        <div class="rating-badge">4.3/5 
+                            <span class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></span>
+                        </div>
+                    </div>
+                    <div class="ranking-text">Ranked **#6** by NIRF 2024 (College)</div>
+                    <div class="placement-text">Avg: ₹4.5 LPA | Highest: ₹10 LPA | Placement Rate: 88%</div>
+                </div>
+
+                <div class="card-section courses-section">
+                    <div class="section-title"><i class="fas fa-book-open"></i> Top 3 Courses</div>
+                    <div class="course-list">
+                        <span class="course-tag">B.Sc. Vis. Comm.</span>
+                        <span class="course-tag">B.A. Economics</span>
+                        <span class="course-tag">M.A. Social Work</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card-page card-page-2">
+                <div class="detail-heading"><i class="fas fa-chart-line"></i> Course-wise Placement Data</div>
+                <div class="data-list">
+                    <div class="data-row">
+                        <span class="course-name-detail">B.Sc. Vis. Comm.</span>
+                        <span class="value-data">₹5 LPA <span>(Avg.)</span></span>
+                    </div>
+                    <div class="data-row">
+                        <span class="course-name-detail">B.A. Economics</span>
+                        <span class="value-data">₹6 LPA <span>(Avg.)</span></span>
+                    </div>
+                    <div class="data-row">
+                        <span class="course-name-detail">M.A. Social Work</span>
+                        <span class="value-data">₹5.5 LPA <span>(Avg.)</span></span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="card-page card-page-3">
+                <div class="detail-heading"><i class="fas fa-trophy"></i> Stream-wise Ranking</div>
+                <div class="data-list">
+                    <div class="data-row">
+                        <span class="course-name-detail">Arts</span>
+                        <span class="ranking-number">#3 <span>(India Today)</span></span>
+                    </div>
+                    <div class="data-row">
+                        <span class="course-name-detail">Science</span>
+                        <span class="ranking-number">#5 <span>(The Week)</span></span>
+                    </div>
+                    <div class="data-row">
+                        <span class="course-name-detail">Overall</span>
+                        <span class="ranking-number">#6 <span>(NIRF)</span></span>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+        <div class="card-pagination">
+            <div class="page-dot"></div>
+            <div class="page-dot"></div>
+            <div class="page-dot"></div>
+        </div>
+    </div>
+
+    <div class="college-card">
+        <img src="" alt="" class="college-image">
+        <div class="card-header-compact">
+            <div class="college-logo-small"><i class="fas fa-balance-scale"></i></div>
+            <div class="card-header-info">
+                <div class="card-college-name">Jawaharlal Nehru University (JNU)</div>
+                <div class="card-location">New Mehrauli Road, Delhi</div>
+            </div>
+        </div>
+        
+        <div class="swipe-text-indicator" data-card-pages="3">
+            <i class="fas fa-chevron-right"></i>
+            <span class="indicator-text"></span>
+        </div>
+
+        <div class="card-pages">
+
+            <div class="card-page card-page-1">
+                <div class="card-section stats-section">
+                    <div class="rating-row">
+                        <div class="rating-badge">4.4/5 
+                            <span class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i></span>
+                        </div>
+                    </div>
+                    <div class="ranking-text">Ranked **#1** Central University</div>
+                    <div class="placement-text">Avg: ₹8 LPA | Highest: ₹18 LPA | Placement Rate: 85%</div>
+                </div>
+
+                <div class="card-section courses-section">
+                    <div class="section-title"><i class="fas fa-book-open"></i> Top 3 Courses</div>
+                    <div class="course-list">
+                        <span class="course-tag">M.A. Political Sci.</span>
+                        <span class="course-tag">M.Phil. Economics</span>
+                        <span class="course-tag">Ph.D. History</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card-page card-page-2">
+                <div class="detail-heading"><i class="fas fa-chart-line"></i> Course-wise Placement Data</div>
+                <div class="data-list">
+                    <div class="data-row">
+                        <span class="course-name-detail">M.A. Political Sci.</span>
+                        <span class="value-data">₹8 LPA <span>(Avg.)</span></span>
+                    </div>
+                    <div class="data-row">
+                        <span class="course-name-detail">M.Phil. Economics</span>
+                        <span class="value-data">₹9 LPA <span>(Avg.)</span></span>
+                    </div>
+                    <div class="data-row">
+                        <span class="course-name-detail">Ph.D. History</span>
+                        <span class="value-data">₹10 LPA <span>(Avg.)</span></span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="card-page card-page-3">
+                <div class="detail-heading"><i class="fas fa-trophy"></i> Stream-wise Ranking</div>
+                <div class="data-list">
+                    <div class="data-row">
+                        <span class="course-name-detail">Arts & Humanities</span>
+                        <span class="ranking-number">#1 <span>(The Week)</span></span>
+                    </div>
+                    <div class="data-row">
+                        <span class="course-name-detail">International Relations</span>
+                        <span class="ranking-number">#1 <span>(QS)</span></span>
+                    </div>
+                    <div class="data-row">
+                        <span class="course-name-detail">Overall</span>
+                        <span class="ranking-number">#10 <span>(NIRF)</span></span>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+        <div class="card-pagination">
+            <div class="page-dot"></div>
+            <div class="page-dot"></div>
+            <div class="page-dot"></div>
+        </div>
+    </div>
+
+</div>
+
+<div class="sticky-bottom">
+    <div class="bottom-logo"><i class="fas fa-graduation-cap"></i></div>
+    <div class="bottom-actions">
+        <button class="bottom-btn apply-btn">APPLY NOW</button>
+        <button class="bottom-btn download-btn">Download Brochure <i class="fas fa-download"></i></button>
+    </div>
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
